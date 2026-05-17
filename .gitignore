@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Env files — NEVER commit
+.env
+.env.local
+backend/.env
+backend/.env.local
+
+# Database / data
+backend/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Output / temp artifacts
+output/
+*.mp4
+*.jpg
+*.jpeg
+!frontend/**/*.jpg
+!frontend/**/*.jpeg
+
+# Test cookie jars
+cook.txt
+cookies.txt
+old.txt
+c.txt

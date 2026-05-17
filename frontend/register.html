@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account — HTMLForge</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-bg" aria-hidden="true">
+    <svg class="auth-pattern" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Triangles -->
+      <polygon class="shape a" points="60,60 110,60 85,110"/>
+      <polygon class="shape b violet" points="1060,130 1110,130 1085,180"/>
+      <polygon class="shape c" points="160,650 220,650 190,710"/>
+      <polygon class="shape a violet solid" points="1020,690 1080,690 1050,750"/>
+      <polygon class="shape b" points="620,60 670,60 645,110"/>
+      <!-- Hexagons -->
+      <polygon class="shape d" points="550,130 595,130 617,170 595,210 550,210 528,170"/>
+      <polygon class="shape a violet" points="800,640 845,640 867,680 845,720 800,720 778,680"/>
+      <!-- Squares -->
+      <rect class="shape b" x="340" y="150" width="38" height="38" transform="rotate(20 359 169)"/>
+      <rect class="shape c violet solid" x="870" y="400" width="32" height="32" transform="rotate(-15 886 416)"/>
+      <rect class="shape a" x="120" y="430" width="42" height="42" transform="rotate(30 141 451)"/>
+      <!-- Outlined circles -->
+      <circle class="shape c" cx="220" cy="260" r="22"/>
+      <circle class="shape d violet" cx="1050" cy="330" r="20"/>
+      <circle class="shape a" cx="450" cy="660" r="16"/>
+      <circle class="shape b violet" cx="780" cy="270" r="18"/>
+      <!-- Dots -->
+      <circle class="dot pulse" cx="310" cy="200" r="4"/>
+      <circle class="dot pulse-slow violet" cx="910" cy="130" r="3.5"/>
+      <circle class="dot pulse violet" cx="80" cy="540" r="5"/>
+      <circle class="dot pulse-slow" cx="1140" cy="700" r="4"/>
+      <circle class="dot pulse" cx="670" cy="560" r="3.5"/>
+      <circle class="dot pulse-slow violet" cx="120" cy="250" r="3"/>
+      <circle class="dot pulse" cx="1100" cy="440" r="4.5"/>
+      <!-- Short lines -->
+      <line class="shape c" x1="70" y1="620" x2="170" y2="580"/>
+      <line class="shape a violet" x1="1000" y1="270" x2="1100" y2="230"/>
+      <line class="shape b" x1="380" y1="720" x2="480" y2="690"/>
+    </svg>
+  </div>
+
+  <main class="narrow">
+    <header class="auth-header">
+      <span class="logo logo-lg">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hfg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6366f1"/>
+              <stop offset="0.55" stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#hfg)"/>
+          <path d="M12 10 L22 16 L12 22 Z" fill="#ffffff"/>
+          <circle cx="24.5" cy="7.5" r="1.6" fill="#ffffff" fill-opacity="0.95"/>
+          <circle cx="7.5" cy="24.5" r="1.1" fill="#ffffff" fill-opacity="0.7"/>
+        </svg>
+      </span>
+      <div>
+        <h1>HTMLForge</h1>
+        <div class="brand-sub">HTML / CSS / JS → MP4 or JPG</div>
+      </div>
+    </header>
+
+    <section class="auth-card">
+      <h2>Create your account</h2>
+      <p class="sub">Sign up with your email or mobile number to start converting.</p>
+
+      <form id="registerForm" novalidate>
+        <label class="field">
+          <span class="label">Username</span>
+          <input type="text" id="username" autocomplete="username" required minlength="3" maxlength="30" />
+          <small class="hint">3–30 chars · start with a letter · letters, digits, . _ -</small>
+          <small class="field-error" id="err-username"></small>
+        </label>
+
+        <label class="field">
+          <span class="label">Email or mobile</span>
+          <input type="text" id="identifier" autocomplete="email tel" required />
+          <small class="field-error" id="err-identifier"></small>
+        </label>
+
+        <label class="field">
+          <span class="label">Password</span>
+          <input type="password" id="password" autocomplete="new-password" required />
+          <small class="hint">At least 8 characters, with a letter and a digit.</small>
+          <small class="field-error" id="err-password"></small>
+        </label>
+
+        <label class="field">
+          <span class="label">Confirm password</span>
+          <input type="password" id="confirm" autocomplete="new-password" required />
+          <small class="field-error" id="err-confirm"></small>
+        </label>
+
+        <button class="primary" id="submit" type="submit" style="width:100%;margin-top:6px;">Create account</button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="alt">Already have an account? <a href="/login.html">Sign in</a></p>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/validators.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

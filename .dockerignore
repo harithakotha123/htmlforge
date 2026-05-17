@@ -1,0 +1,32 @@
+# Keep Docker build context tiny
+
+# Node modules — installed inside the image
+node_modules
+backend/node_modules
+
+# Local state never belongs in a container image
+backend/data
+backend/.env
+backend/.env.local
+.env
+
+# VCS + editor + CI metadata
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.claude
+
+# Logs / temp / OS
+*.log
+*.log.*
+.DS_Store
+Thumbs.db
+output
+
+# Project docs (not needed at runtime)
+README.md
+CLAUDE.md
+SPECS.md
+DEPLOY.md

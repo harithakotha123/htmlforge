@@ -1,0 +1,33 @@
+# Render blueprint — deploy with one click after the repo is on GitHub.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: htmlforge
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Auto-generated 32-byte random secret for cookie signing.
+      - key: SESSION_SECRET
+        generateValue: true
+
+      # Render serves over HTTPS, so secure cookies are safe to require.
+      - key: COOKIE_SECURE
+        value: "true"
+
+      # Session lifetime — how long users stay signed in.
+      - key: SESSION_TTL_DAYS
+        value: "7"
+
+      # Default render dims/fps (each request can still override).
+      - key: HTMLFORGE_DEFAULT_WIDTH
+        value: "1280"
+      - key: HTMLFORGE_DEFAULT_HEIGHT
+        value: "720"
+      - key: HTMLFORGE_DEFAULT_FPS
+        value: "30"

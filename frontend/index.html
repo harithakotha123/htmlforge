@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTMLForge — HTML → MP4 / JPG</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hfg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6366f1"/>
+              <stop offset="0.55" stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#hfg)"/>
+          <path d="M12 10 L22 16 L12 22 Z" fill="#ffffff"/>
+          <circle cx="24.5" cy="7.5" r="1.6" fill="#ffffff" fill-opacity="0.95"/>
+          <circle cx="7.5" cy="24.5" r="1.1" fill="#ffffff" fill-opacity="0.7"/>
+        </svg>
+      </span>
+      <div>
+        <h1>HTMLForge</h1>
+        <p class="brand-sub">HTML / CSS / JS → animated MP4 or JPG</p>
+      </div>
+    </div>
+    <div class="usermenu">
+      <span class="who" id="who">…</span>
+      <button class="ghost" id="logout" type="button" title="Sign out">
+        <span class="ico ico-logout" aria-hidden="true"></span>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="primary-tabs" role="tablist" aria-label="Primary">
+    <button class="ptab active" data-view="new" role="tab" aria-selected="true">
+      <span class="ico ico-spark" aria-hidden="true"></span> New conversion
+    </button>
+    <button class="ptab" data-view="history" role="tab" aria-selected="false">
+      <span class="ico ico-clock" aria-hidden="true"></span> History
+      <span class="badge" id="historyCount" hidden>0</span>
+    </button>
+  </nav>
+
+  <main id="view-new" class="view" role="tabpanel">
+    <div class="workspace">
+      <section class="card src-card">
+        <header class="card-head card-head-row">
+          <h2>Source</h2>
+          <div class="segmented small" role="radiogroup" aria-label="Input source">
+            <button class="seg active" data-source="paste" role="radio" aria-checked="true">
+              <span class="ico ico-paste" aria-hidden="true"></span> Paste
+            </button>
+            <button class="seg" data-source="upload" role="radio" aria-checked="false">
+              <span class="ico ico-upload" aria-hidden="true"></span> Upload file
+            </button>
+          </div>
+        </header>
+
+        <fieldset class="src-block" id="srcPaste">
+          <div class="editor-tabs" role="tablist" aria-label="Code language">
+            <button class="etab active" data-lang="html" role="tab" aria-selected="true">HTML</button>
+            <button class="etab" data-lang="css" role="tab" aria-selected="false">CSS</button>
+            <button class="etab" data-lang="js" role="tab" aria-selected="false">JavaScript</button>
+            <span class="etab-spacer"></span>
+            <span class="editor-hint" id="editorHint">html</span>
+          </div>
+          <textarea id="editor" class="editor-area" spellcheck="false" placeholder=""></textarea>
+        </fieldset>
+
+        <fieldset class="src-block" id="srcUpload" disabled>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="file" accept=".html,.htm,text/html" />
+            <div class="dz-inner">
+              <span class="ico ico-file-large" aria-hidden="true"></span>
+              <strong id="dzFileName">Choose an .html file</strong>
+              <small>or drag &amp; drop a self-contained file (max 10 MB)</small>
+            </div>
+          </label>
+        </fieldset>
+      </section>
+
+      <aside class="card out-card">
+        <header class="card-head">
+          <h2>Output</h2>
+        </header>
+
+        <div class="out-fmt">
+          <div class="segmented small wide" role="radiogroup" aria-label="Output format">
+            <button class="seg active" data-format="jpg" role="radio" aria-checked="true">
+              <span class="ico ico-image" aria-hidden="true"></span> JPG
+            </button>
+            <button class="seg" data-format="mp4" role="radio" aria-checked="false">
+              <span class="ico ico-video" aria-hidden="true"></span> MP4
+            </button>
+          </div>
+        </div>
+
+        <div class="out-fields">
+          <label class="field">
+            <span class="label">Width <em>px</em></span>
+            <input type="number" id="width" placeholder="auto" min="64" max="3840" step="2" />
+          </label>
+          <label class="field">
+            <span class="label">Height <em>px</em></span>
+            <input type="number" id="height" placeholder="auto" min="64" max="3840" step="2" />
+          </label>
+          <label class="field mp4-only">
+            <span class="label">Duration <em>sec</em></span>
+            <input type="number" id="duration" placeholder="auto" min="1" max="30" />
+          </label>
+          <label class="field mp4-only">
+            <span class="label">Framerate <em>fps</em></span>
+            <input type="number" id="fps" value="30" min="10" max="60" />
+          </label>
+        </div>
+
+        <button class="ghost full" id="detectBtn" type="button">
+          <span class="ico ico-magic" aria-hidden="true"></span> Detect from code
+        </button>
+
+        <button id="go" class="primary full" type="button">
+          <span class="ico ico-spark" aria-hidden="true"></span>
+          <span class="btn-label">Generate</span>
+        </button>
+        <button id="stopBtn" class="danger full" type="button" hidden>
+          <span class="ico ico-stop" aria-hidden="true"></span>
+          <span>Stop <span id="elapsed" class="elapsed"></span></span>
+        </button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </aside>
+    </div>
+
+    <section class="card preview-card" id="previewCard" hidden>
+      <header class="card-head row-between">
+        <div>
+          <h2>Ready</h2>
+          <p class="muted">Saved to your history. Open the preview in a new tab or download it directly.</p>
+        </div>
+        <div class="card-actions">
+          <a class="ghost" id="openPreview" href="#" target="_blank" rel="noopener">
+            <span class="ico ico-external" aria-hidden="true"></span> Open preview
+          </a>
+          <a class="primary" id="downloadBtn" href="#" download>
+            <span class="ico ico-download" aria-hidden="true"></span>
+            Download
+          </a>
+        </div>
+      </header>
+      <div class="summary">
+        <div class="summary-meta" id="summaryMeta"></div>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-history" class="view" role="tabpanel" hidden>
+    <section class="card">
+      <header class="card-head row-between">
+        <div>
+          <h2>Your past conversions</h2>
+          <p class="muted">Newest first. Click any tile to open it in a new tab; hover for the delete icon.</p>
+        </div>
+        <button class="ghost" id="refreshHistory" type="button">
+          <span class="ico ico-refresh" aria-hidden="true"></span> Refresh
+        </button>
+      </header>
+
+      <div class="history-toolbar">
+        <div class="segmented small" role="radiogroup" aria-label="Filter history">
+          <button class="seg active" data-filter="all" role="radio" aria-checked="true">
+            All <span class="pill-count" data-count="all">0</span>
+          </button>
+          <button class="seg" data-filter="jpg" role="radio" aria-checked="false">
+            JPG <span class="pill-count" data-count="jpg">0</span>
+          </button>
+          <button class="seg" data-filter="mp4" role="radio" aria-checked="false">
+            MP4 <span class="pill-count" data-count="mp4">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="history-grid" id="historyGrid"></div>
+      <p class="empty" id="historyEmpty" hidden>No conversions yet — make your first one!</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <footer class="footbar">
+    <small>HTMLForge runs locally — Puppeteer renders, FFmpeg encodes.</small>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
