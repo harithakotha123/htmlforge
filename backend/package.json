@@ -7,7 +7,11 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test tests/validators.test.js tests/html-builder.test.js tests/db.test.js tests/auth-routes.test.js tests/history-routes.test.js tests/convert-routes.test.js tests/convert-smoke.test.js",
+    "test:unit": "node --test tests/validators.test.js tests/html-builder.test.js tests/db.test.js",
+    "test:routes": "node --test tests/auth-routes.test.js tests/history-routes.test.js tests/convert-routes.test.js",
+    "test:smoke": "node --test tests/convert-smoke.test.js"
   },
   "engines": {
     "node": ">=18"
