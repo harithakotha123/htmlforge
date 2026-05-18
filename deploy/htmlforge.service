@@ -1,0 +1,30 @@
+[Unit]
+Description=HTMLForge — HTML to MP4/JPG converter
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/htmlforge/backend
+EnvironmentFile=/home/ubuntu/htmlforge/backend/.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+
+# Hardening (Oracle ARM-friendly)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/htmlforge/backend/data
+
+# Logs
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=htmlforge
+
+# Capacity — Puppeteer can spike RAM during burst conversions.
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

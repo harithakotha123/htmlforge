@@ -125,14 +125,16 @@
           <span class="ico ico-magic" aria-hidden="true"></span> Detect from code
         </button>
 
-        <button id="go" class="primary full" type="button">
-          <span class="ico ico-spark" aria-hidden="true"></span>
-          <span class="btn-label">Generate</span>
-        </button>
-        <button id="stopBtn" class="danger full" type="button" hidden>
-          <span class="ico ico-stop" aria-hidden="true"></span>
-          <span>Stop <span id="elapsed" class="elapsed"></span></span>
-        </button>
+        <div class="btn-row">
+          <button id="go" class="primary" type="button">
+            <span class="ico ico-spark" aria-hidden="true"></span>
+            <span class="btn-label">Generate</span>
+          </button>
+          <button id="stopBtn" class="danger" type="button" disabled aria-disabled="true">
+            <span class="ico ico-stop" aria-hidden="true"></span>
+            <span>Stop <span id="elapsed" class="elapsed"></span></span>
+          </button>
+        </div>
         <p id="status" class="status" aria-live="polite"></p>
       </aside>
     </div>

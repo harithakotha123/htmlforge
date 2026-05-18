@@ -56,7 +56,7 @@ async function onSubmit(e) {
       method: "POST",
       body: JSON.stringify(payload),
     });
-    window.location.href = "/";
+    window.location.href = "/app";
   } catch (err) {
     setStatus(err.message || "Registration failed", "bad");
     btn.disabled = false;

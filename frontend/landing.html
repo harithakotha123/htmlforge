@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTMLForge — Convert HTML/CSS/JS to MP4 or JPG online</title>
+  <meta name="description" content="Free online tool that renders any HTML/CSS/JavaScript animation into a downloadable MP4 video or JPG screenshot. Frame-perfect, headless Chrome powered, no install required." />
+  <meta name="theme-color" content="#0a0d14" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HTMLForge — HTML to MP4 or JPG, frame-perfect" />
+  <meta property="og:description" content="Free tool to convert any HTML/CSS/JS animation into a downloadable MP4 or JPG. Deterministic frame-by-frame capture via Puppeteer + FFmpeg." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HTMLForge — HTML to MP4 or JPG" />
+  <meta name="twitter:description" content="Free online tool: HTML/CSS/JS → animated MP4 or JPG. Frame-perfect." />
+
+  <!-- Structured data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HTMLForge",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Convert HTML/CSS/JavaScript into downloadable MP4 videos or JPG screenshots. Renders via headless Chrome, encodes via FFmpeg.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <link rel="canonical" href="/" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="landing-page">
+  <div class="auth-bg" aria-hidden="true">
+    <svg class="auth-pattern" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="shape a" points="60,60 110,60 85,110"/>
+      <polygon class="shape b violet" points="1060,130 1110,130 1085,180"/>
+      <polygon class="shape c" points="160,650 220,650 190,710"/>
+      <polygon class="shape a violet solid" points="1020,690 1080,690 1050,750"/>
+      <polygon class="shape b" points="620,60 670,60 645,110"/>
+      <polygon class="shape d" points="550,130 595,130 617,170 595,210 550,210 528,170"/>
+      <polygon class="shape a violet" points="800,640 845,640 867,680 845,720 800,720 778,680"/>
+      <rect class="shape b" x="340" y="150" width="38" height="38" transform="rotate(20 359 169)"/>
+      <rect class="shape c violet solid" x="870" y="400" width="32" height="32" transform="rotate(-15 886 416)"/>
+      <rect class="shape a" x="120" y="430" width="42" height="42" transform="rotate(30 141 451)"/>
+      <circle class="shape c" cx="220" cy="260" r="22"/>
+      <circle class="shape d violet" cx="1050" cy="330" r="20"/>
+      <circle class="shape a" cx="450" cy="660" r="16"/>
+      <circle class="shape b violet" cx="780" cy="270" r="18"/>
+      <circle class="dot pulse" cx="310" cy="200" r="4"/>
+      <circle class="dot pulse-slow violet" cx="910" cy="130" r="3.5"/>
+      <circle class="dot pulse violet" cx="80" cy="540" r="5"/>
+      <circle class="dot pulse-slow" cx="1140" cy="700" r="4"/>
+      <circle class="dot pulse" cx="670" cy="560" r="3.5"/>
+      <circle class="dot pulse-slow violet" cx="120" cy="250" r="3"/>
+      <circle class="dot pulse" cx="1100" cy="440" r="4.5"/>
+    </svg>
+  </div>
+
+  <header class="lp-nav">
+    <a class="lp-brand" href="/">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hfg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6366f1"/>
+              <stop offset="0.55" stop-color="#818cf8"/>
+              <stop offset="1" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="32" height="32" rx="9" fill="url(#hfg)"/>
+          <path d="M12 10 L22 16 L12 22 Z" fill="#ffffff"/>
+          <circle cx="24.5" cy="7.5" r="1.6" fill="#ffffff" fill-opacity="0.95"/>
+          <circle cx="7.5" cy="24.5" r="1.1" fill="#ffffff" fill-opacity="0.7"/>
+        </svg>
+      </span>
+      <span class="lp-brand-name">HTMLForge</span>
+    </a>
+    <nav class="lp-cta">
+      <a class="ghost" href="/login.html" id="navSignIn">Sign in</a>
+      <a class="primary" href="/register.html" id="navSignUp">Get started · free</a>
+    </nav>
+  </header>
+
+  <main class="lp-main">
+    <section class="lp-hero">
+      <span class="lp-tag">Free · No install · Frame-perfect</span>
+      <h1>Turn any HTML/CSS/JS into a <span class="grad">downloadable MP4 or JPG</span></h1>
+      <p class="lp-sub">
+        Paste a snippet or upload a file. HTMLForge renders it in headless Chrome and gives
+        you back a real video — every keyframe, Web Animation, and SVG SMIL timeline
+        captured at <strong>exactly frame zero</strong>, encoded with FFmpeg.
+      </p>
+      <div class="lp-actions">
+        <a class="primary lp-cta-big" href="/register.html">Start converting · free</a>
+        <a class="ghost lp-cta-big" href="/login.html">I already have an account</a>
+      </div>
+      <p class="lp-meta">No credit card. Email or mobile sign-up. Open the result in your browser, then download.</p>
+    </section>
+
+    <section class="lp-features">
+      <article class="lp-feature">
+        <h3>Deterministic capture</h3>
+        <p>Date.now, performance.now, and requestAnimationFrame are virtualised per-frame. Your animation starts at frame 0 every single render.</p>
+      </article>
+      <article class="lp-feature">
+        <h3>Auto-detect everything</h3>
+        <p>Leave width, height, and duration blank and HTMLForge measures your page's natural size and longest CSS animation for you. Override any field to taste.</p>
+      </article>
+      <article class="lp-feature">
+        <h3>Stop mid-render</h3>
+        <p>One Stop button kills the in-flight Chromium + FFmpeg pair instantly. No "orphaned conversion" disaster pages.</p>
+      </article>
+      <article class="lp-feature">
+        <h3>Your history, private</h3>
+        <p>Every conversion is saved to your account. Open any past render in a new tab with one click. Delete from the grid with the trash icon.</p>
+      </article>
+      <article class="lp-feature">
+        <h3>Works on mobile</h3>
+        <p>Full responsive design — paste from your phone, get your MP4 on your phone. Tap the link from anywhere.</p>
+      </article>
+      <article class="lp-feature">
+        <h3>Open source ethos</h3>
+        <p>Vanilla HTML/CSS/JS frontend. Node + Express + SQLite backend. Puppeteer + FFmpeg pipeline. 126 tests passing. Zero magic.</p>
+      </article>
+    </section>
+
+    <section class="lp-cta-bottom">
+      <h2>Render your first animation in under 30 seconds</h2>
+      <p>Sign up with email or mobile — no verification gates, no upsell flows.</p>
+      <a class="primary lp-cta-big" href="/register.html">Get started · free</a>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <span>© HTMLForge · Local-first SaaS</span>
+    <span class="lp-foot-links">
+      <a href="/login.html">Sign in</a>
+      <a href="/register.html">Sign up</a>
+    </span>
+  </footer>
+
+  <script>
+    // If the visitor is already signed in, swap the nav CTA to "Open app".
+    (async () => {
+      try {
+        const r = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (!r.ok) return;
+        const data = await r.json();
+        const u = data && data.user;
+        if (!u) return;
+        const sup = document.getElementById("navSignUp");
+        const sin = document.getElementById("navSignIn");
+        if (sup) { sup.href = "/app"; sup.textContent = "Open app"; }
+        if (sin) sin.style.display = "none";
+        // And the big buttons too
+        document.querySelectorAll(".lp-cta-big").forEach((a) => {
+          if (a.getAttribute("href") === "/register.html" || a.getAttribute("href") === "/login.html") {
+            a.href = "/app";
+            if (a.classList.contains("primary")) a.textContent = "Open app";
+            else a.style.display = "none";
+          }
+        });
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

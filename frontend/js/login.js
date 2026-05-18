@@ -43,7 +43,7 @@ async function onSubmit(e) {
       method: "POST",
       body: JSON.stringify(payload),
     });
-    window.location.href = "/";
+    window.location.href = "/app";
   } catch (err) {
     setStatus(err.message || "Sign-in failed", "bad");
     btn.disabled = false;

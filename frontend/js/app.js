@@ -150,8 +150,13 @@ async function detectFromCode(silent = false) {
 function setGenerating(on) {
   state.generating = on;
   document.body.classList.toggle("is-generating", on);
-  $("#go").hidden = on;
-  $("#stopBtn").hidden = !on;
+  // Both buttons are always visible; their `disabled` state swaps.
+  const go = $("#go");
+  const stop = $("#stopBtn");
+  go.disabled = on;
+  go.setAttribute("aria-disabled", String(on));
+  stop.disabled = !on;
+  stop.setAttribute("aria-disabled", String(!on));
   if (on) {
     elapsedStart = Date.now();
     $("#elapsed").textContent = "0.0 s";
@@ -459,7 +464,8 @@ async function loadMe() {
 }
 async function logout() {
   try { await window.HF.apiJson("/api/auth/logout", { method: "POST" }); } catch (_) {}
-  window.location.href = "/login.html";
+  // Land on the public marketing page after sign-out (not the login form).
+  window.location.href = "/";
 }
 
 // ─── Wire everything ────────────────────────────────────────

@@ -6,9 +6,23 @@ const multer = require("multer");
 const { buildInlineHtml } = require("../htmlBuilder");
 const { renderJpg, renderMp4, analyzePage } = require("../converter");
 const { requireAuthJson } = require("../middleware/requireAuth");
+const { rateLimit } = require("../middleware/rateLimit");
+const { Semaphore, semaphoreMiddleware } = require("../middleware/semaphore");
 const { saveConversion } = require("../db");
 
 const router = express.Router();
+
+// Per-IP convert throttle: default 30 / min. Friendly limit; legit users won't hit it.
+const convertThrottle = rateLimit({
+  windowMs: 60 * 1000,
+  max: Number(process.env.RATE_LIMIT_CONVERT_MAX) || 30,
+  message: "Too many conversion requests, please slow down.",
+});
+// Concurrency cap for the actual render path: at most N Chromium instances
+// running at once. The default suits a 2 vCPU / 1 GB box; bump on bigger hosts.
+const RENDER_CONCURRENCY = Math.max(1, Number(process.env.RENDER_CONCURRENCY) || 2);
+const renderSem = new Semaphore(RENDER_CONCURRENCY);
+const renderGate = semaphoreMiddleware(renderSem);
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const upload = multer({
@@ -98,9 +112,10 @@ function isAbort(err, ctx) {
 }
 
 router.use(requireAuthJson);
+router.use(convertThrottle);
 
 // Returns suggested dimensions + duration for the given HTML/CSS/JS.
-router.post("/analyze", async (req, res) => {
+router.post("/analyze", renderGate, async (req, res) => {
   try {
     const { html = "", css = "", js = "" } = req.body || {};
     if (!html.trim()) return res.status(400).json({ error: "html is required" });
@@ -112,7 +127,7 @@ router.post("/analyze", async (req, res) => {
   }
 });
 
-router.post("/jpg", async (req, res) => {
+router.post("/jpg", renderGate, async (req, res) => {
   const ctx = makeAbortCtx(req, res);
   try {
     const { html = "", css = "", js = "", fullPage } = req.body || {};
@@ -141,7 +156,7 @@ router.post("/jpg", async (req, res) => {
   }
 });
 
-router.post("/mp4", async (req, res) => {
+router.post("/mp4", renderGate, async (req, res) => {
   const ctx = makeAbortCtx(req, res);
   try {
     const { html = "", css = "", js = "", fps } = req.body || {};
@@ -171,7 +186,7 @@ router.post("/mp4", async (req, res) => {
   }
 });
 
-router.post("/upload-jpg", upload.single("file"), async (req, res) => {
+router.post("/upload-jpg", renderGate, upload.single("file"), async (req, res) => {
   const ctx = makeAbortCtx(req, res);
   try {
     if (!req.file) return res.status(400).json({ error: "file is required" });
@@ -202,7 +217,7 @@ router.post("/upload-jpg", upload.single("file"), async (req, res) => {
   }
 });
 
-router.post("/upload-mp4", upload.single("file"), async (req, res) => {
+router.post("/upload-mp4", renderGate, upload.single("file"), async (req, res) => {
   const ctx = makeAbortCtx(req, res);
   try {
     if (!req.file) return res.status(400).json({ error: "file is required" });

@@ -13,8 +13,22 @@ const {
 } = require("../db");
 const { validateRegister, validateLogin } = require("../validators");
 const { SESSION_COOKIE } = require("../middleware/requireAuth");
+const { rateLimit } = require("../middleware/rateLimit");
 
 const router = express.Router();
+
+// Per-IP login throttle: default 10 attempts / 5 min. Stops casual brute-forcing.
+const loginThrottle = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: Number(process.env.RATE_LIMIT_LOGIN_MAX) || 10,
+  message: "Too many login attempts. Wait a bit before trying again.",
+});
+// Per-IP register throttle: default 5 / hour. Stops account spam.
+const registerThrottle = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: Number(process.env.RATE_LIMIT_REGISTER_MAX) || 5,
+  message: "Too many sign-ups from this IP. Try again later.",
+});
 
 const SESSION_TTL_DAYS = Number(process.env.SESSION_TTL_DAYS) || 7;
 const COOKIE_SECURE = String(process.env.COOKIE_SECURE).toLowerCase() === "true";
@@ -41,7 +55,7 @@ function issueSession(res, userId) {
   res.cookie(SESSION_COOKIE, sid, cookieOptions());
 }
 
-router.post("/register", async (req, res) => {
+router.post("/register", registerThrottle, async (req, res) => {
   const v = validateRegister(req.body);
   if (!v.ok) return res.status(400).json({ error: v.error });
 
@@ -80,7 +94,7 @@ router.post("/register", async (req, res) => {
   }
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", loginThrottle, async (req, res) => {
   const v = validateLogin(req.body);
   if (!v.ok) return res.status(400).json({ error: v.error });
 

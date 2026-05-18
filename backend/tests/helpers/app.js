@@ -24,6 +24,10 @@ function startApp() {
   process.env.SESSION_SECRET = "test-secret-" + crypto.randomBytes(8).toString("hex");
   process.env.COOKIE_SECURE = "false";
   process.env.SESSION_TTL_DAYS = "7";
+  // Effectively disable rate limits for tests — we exceed them by design.
+  process.env.RATE_LIMIT_LOGIN_MAX = "10000";
+  process.env.RATE_LIMIT_REGISTER_MAX = "10000";
+  process.env.RATE_LIMIT_CONVERT_MAX = "10000";
 
   const { createApp } = require("../../src/app");
   const app = createApp();
