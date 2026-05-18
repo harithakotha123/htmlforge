@@ -84,6 +84,22 @@ function setFormat(fmt) {
   });
 }
 
+// ─── Size presets (Reel/Square/Wide/Auto) ──────────────────
+// Mirror the server's even-clamp by snapping to the nearest even px.
+const SIZE_PRESETS = {
+  auto:   { width: "", height: "" },
+  reel:   { width: 540,  height: 960 },   // 9:16 (Reel / Short / TikTok)
+  square: { width: 720,  height: 720 },   // 1:1
+  wide:   { width: 960,  height: 540 },   // 16:9
+};
+function applyPreset(name) {
+  const p = SIZE_PRESETS[name];
+  if (!p) return;
+  $("#width").value = p.width;
+  $("#height").value = p.height;
+  $$(".chip").forEach((c) => c.classList.toggle("active", c.dataset.preset === name));
+}
+
 // ─── Editor (HTML / CSS / JS sub-tabs) ──────────────────────
 function snapshotEditor() {
   state.code[state.lang] = $("#editor").value;
@@ -507,6 +523,7 @@ function wire() {
   $$('.seg[data-format]').forEach((b) => b.addEventListener("click", () => setFormat(b.dataset.format)));
   $$('.etab[data-lang]').forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
   $$('.seg[data-filter]').forEach((b) => b.addEventListener("click", () => setHistoryFilter(b.dataset.filter)));
+  $$('.chip[data-preset]').forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
 
   $("#go").addEventListener("click", doConvert);
   $("#stopBtn").addEventListener("click", stopGeneration);

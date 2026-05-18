@@ -224,6 +224,32 @@ code { background: #060810; padding: 1px 6px; border-radius: 5px; font-size: 12p
 .out-fields .field { width: 100%; }
 .out-fields .field input { font-family: var(--mono); }
 
+/* Size presets (Auto / Reel / Square / Wide) — fill width/height inputs */
+.presets {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 14px;
+}
+.chip {
+  flex: 1 1 0; min-width: 0;
+  background: var(--panel-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition: color var(--duration) var(--ease), background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  font-family: inherit;
+}
+.chip:hover { color: var(--text); border-color: var(--border-strong); background: var(--panel-3); }
+.chip.active {
+  background: var(--accent-soft);
+  border-color: rgba(99, 102, 241, 0.45);
+  color: var(--accent-2);
+}
+
 .primary.full, .ghost.full { width: 100%; padding: 11px 18px; }
 .ghost.full { margin-bottom: 8px; }
 #go.primary.full { padding: 13px 18px; font-size: 14px; }
@@ -370,24 +396,34 @@ body.mode-mp4 .mp4-only { display: flex; }
 
 /* While a render is in flight, lock down every interactive surface
    except the Stop button itself. Pointer-events on disabled controls
-   are blocked; nav tabs and editor go visually dim so the user knows. */
+   are blocked (works on touch too); the dim+saturation cue makes it
+   visually obvious on mobile screens. */
 body.is-generating .ptab,
 body.is-generating .seg,
 body.is-generating .etab,
+body.is-generating .chip,
 body.is-generating .editor-area,
 body.is-generating .out-fields input,
 body.is-generating #detectBtn,
 body.is-generating .dropzone,
 body.is-generating #logout,
 body.is-generating #refreshHistory,
-body.is-generating .history-card {
-  pointer-events: none;
-  opacity: 0.55;
-  filter: saturate(0.7);
+body.is-generating .history-card,
+body.is-generating .preview-card .card-actions a,
+body.is-generating .preview-card .card-actions .ghost {
+  pointer-events: none !important;
+  opacity: 0.45;
+  filter: saturate(0.6);
   transition: opacity 200ms var(--ease), filter 200ms var(--ease);
+  user-select: none;
 }
 body.is-generating .editor-area { caret-color: transparent; }
-body.is-generating #stopBtn { pointer-events: auto; opacity: 1; filter: none; }
+/* Stop button always interactive during generation, even on mobile. */
+body.is-generating #stopBtn {
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
 
 .status { margin-top: 12px; min-height: 18px; font-size: 12.5px; color: var(--muted); }
 .status.good { color: var(--good); }
