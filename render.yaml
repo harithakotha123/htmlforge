@@ -25,12 +25,14 @@ services:
         value: "7"
 
       # Default render dims/fps (each request can still override).
+      # Tuned smaller for Render free's 0.1 CPU: fewer pixels = much faster.
+      # Users who want bigger output can fill in the Width/Height/FPS fields.
       - key: HTMLFORGE_DEFAULT_WIDTH
-        value: "1280"
+        value: "640"
       - key: HTMLFORGE_DEFAULT_HEIGHT
-        value: "720"
+        value: "360"
       - key: HTMLFORGE_DEFAULT_FPS
-        value: "30"
+        value: "20"
 
       # CRITICAL for Render free tier (512 MB RAM): one Chromium at a time.
       # Excess convert requests queue rather than OOM. Bump on paid plans.
