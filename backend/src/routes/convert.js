@@ -111,6 +111,20 @@ function isAbort(err, ctx) {
   return Boolean((err && err.aborted) || (ctx && ctx.aborted));
 }
 
+// Map Puppeteer's TimeoutError into a clear user-facing message instead of
+// the raw "Navigation timeout of 30000 ms exceeded" string.
+function friendlyErrorMessage(err) {
+  if (!err) return "render failed";
+  const msg = err.message || String(err);
+  if (/Navigation timeout/i.test(msg) || /TimeoutError/i.test(err.name || "")) {
+    return "The page took too long to render. Try smaller dimensions or simpler HTML.";
+  }
+  if (/Protocol error.*Target closed/i.test(msg)) {
+    return "The browser closed unexpectedly. Please try again.";
+  }
+  return msg;
+}
+
 router.use(requireAuthJson);
 router.use(convertThrottle);
 
@@ -152,7 +166,7 @@ router.post("/jpg", renderGate, async (req, res) => {
   } catch (err) {
     if (isAbort(err, ctx)) return;
     console.error("[convert/jpg]", err);
-    if (!res.writableEnded) res.status(500).json({ error: err.message || "render failed" });
+    if (!res.writableEnded) res.status(500).json({ error: friendlyErrorMessage(err) });
   }
 });
 
@@ -182,7 +196,7 @@ router.post("/mp4", renderGate, async (req, res) => {
   } catch (err) {
     if (isAbort(err, ctx)) return;
     console.error("[convert/mp4]", err);
-    if (!res.writableEnded) res.status(500).json({ error: err.message || "render failed" });
+    if (!res.writableEnded) res.status(500).json({ error: friendlyErrorMessage(err) });
   }
 });
 
@@ -213,7 +227,7 @@ router.post("/upload-jpg", renderGate, upload.single("file"), async (req, res) =
   } catch (err) {
     if (isAbort(err, ctx)) return;
     console.error("[convert/upload-jpg]", err);
-    if (!res.writableEnded) res.status(500).json({ error: err.message || "render failed" });
+    if (!res.writableEnded) res.status(500).json({ error: friendlyErrorMessage(err) });
   }
 });
 
@@ -240,7 +254,7 @@ router.post("/upload-mp4", renderGate, upload.single("file"), async (req, res) =
   } catch (err) {
     if (isAbort(err, ctx)) return;
     console.error("[convert/upload-mp4]", err);
-    if (!res.writableEnded) res.status(500).json({ error: err.message || "render failed" });
+    if (!res.writableEnded) res.status(500).json({ error: friendlyErrorMessage(err) });
   }
 });
 

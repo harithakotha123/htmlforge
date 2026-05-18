@@ -46,3 +46,8 @@ services:
         value: "5"
       - key: RATE_LIMIT_CONVERT_MAX
         value: "30"
+
+      # Render free's 0.1 CPU can take >30s to lay out even a small page when
+      # the dyno is under load. 120s gives plenty of headroom.
+      - key: PUPPETEER_NAV_TIMEOUT_MS
+        value: "120000"

@@ -11,6 +11,10 @@ const ffmpegPath = require("ffmpeg-static");
 const DEFAULT_WIDTH = Number(process.env.HTMLFORGE_DEFAULT_WIDTH) || 1280;
 const DEFAULT_HEIGHT = Number(process.env.HTMLFORGE_DEFAULT_HEIGHT) || 720;
 const DEFAULT_FPS = Number(process.env.HTMLFORGE_DEFAULT_FPS) || 30;
+// How long page.setContent is allowed to take. On slow CPUs (Render free's
+// 0.1 CPU especially) a complex page can take >30s just to parse + lay out.
+// Override via env if needed.
+const NAV_TIMEOUT_MS = Number(process.env.PUPPETEER_NAV_TIMEOUT_MS) || 60_000;
 
 async function launchBrowser() {
   return puppeteer.launch({
@@ -27,7 +31,7 @@ async function launchBrowser() {
 
 async function loadHtml(page, fullHtml, { width, height }) {
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
-  await page.setContent(fullHtml, { waitUntil: "load", timeout: 30_000 });
+  await page.setContent(fullHtml, { waitUntil: "load", timeout: NAV_TIMEOUT_MS });
 }
 
 // Inspect the page to suggest sensible width/height/durationSec defaults.
@@ -38,7 +42,7 @@ async function analyzePage(fullHtml) {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
-    await page.setContent(fullHtml, { waitUntil: "load", timeout: 30_000 });
+    await page.setContent(fullHtml, { waitUntil: "load", timeout: NAV_TIMEOUT_MS });
 
     const result = await page.evaluate(() => {
       const body = document.body;
@@ -231,7 +235,7 @@ async function renderMp4(fullHtml, opts = {}) {
       window.__hfOrig = { Date_now: origDateNow, performance_now: origPerfNow };
     });
 
-    await page.setContent(fullHtml, { waitUntil: "load", timeout: 30_000 });
+    await page.setContent(fullHtml, { waitUntil: "load", timeout: NAV_TIMEOUT_MS });
 
     // Pause CSS animations globally; we seek per-frame via animation-delay.
     await page.addStyleTag({
