@@ -22,11 +22,13 @@ let waitMessageTimer = null;
 // the highest-indexed entry whose `at` we've passed and update the status
 // line when it changes. Times are seconds since Generate was clicked.
 const WAIT_MESSAGES = [
-  { at: 0,   text: "Generating… free-tier renders can take up to 3 minutes. Stop is available any time." },
+  { at: 0,   text: "Generating… free-tier renders can take a few minutes. Stop is available any time." },
   { at: 20,  text: "Still working — Render's free 0.1-CPU tier is slow but the render is in progress." },
   { at: 60,  text: "Past a minute — complex pages take longer. Hang tight, we're not stuck." },
-  { at: 120, text: "Two minutes in — almost there. Free tier sometimes needs the full window." },
-  { at: 170, text: "Wrapping up — should be just a few more seconds." },
+  { at: 120, text: "Two minutes in — almost there for short clips." },
+  { at: 180, text: "Three minutes — longer videos legitimately need this much time on free tier." },
+  { at: 240, text: "Four minutes in — still rendering. Stop and try a shorter clip if you'd rather." },
+  { at: 300, text: "Five minutes — long video, slow CPU. Almost there." },
 ];
 
 const placeholders = {
@@ -340,7 +342,10 @@ function showSummary(c) {
     kv.append(ke, ve);
     meta.appendChild(kv);
   }
-  $("#openPreview").href = c.previewUrl;
+  // Link directly to the file (not /preview/:id). On mobile the OS opens
+  // the MP4 in its native fullscreen player — no "screen inside a screen".
+  // On desktop the browser shows the file alone in a new tab.
+  $("#openPreview").href = c.fileUrl;
   $("#downloadBtn").href = c.downloadUrl;
   card.hidden = false;
   card.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -409,10 +414,12 @@ function historyCard(c) {
 
   const link = document.createElement("a");
   link.className = "h-thumb-link";
-  link.href = c.previewUrl;
+  // Link to the raw file so phones open the MP4 in their native fullscreen
+  // player instead of the embedded preview page.
+  link.href = c.fileUrl;
   link.target = "_blank";
   link.rel = "noopener";
-  link.setAttribute("aria-label", `Open ${c.format.toUpperCase()} preview in new tab`);
+  link.setAttribute("aria-label", `Open ${c.format.toUpperCase()} in new tab`);
 
   const thumb = document.createElement("div");
   thumb.className = "h-thumb";

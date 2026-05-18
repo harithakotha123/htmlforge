@@ -33,7 +33,7 @@ const upload = multer({
 function clampDuration(raw) {
   const n = Number(raw);
   if (!Number.isFinite(n)) return null;
-  return Math.max(1, Math.min(30, Math.round(n)));
+  return Math.max(1, Math.min(60, Math.round(n)));
 }
 function clampDim(raw) {
   const n = Number(raw);

@@ -179,7 +179,7 @@ async function renderMp4(fullHtml, opts = {}) {
   if (width % 2) width += 1;
   if (height % 2) height += 1;
   const fps = Math.max(1, Math.min(60, Number(opts.fps) || DEFAULT_FPS));
-  const durationSec = Math.max(1, Math.min(30, Number(opts.durationSec) || 5));
+  const durationSec = Math.max(1, Math.min(60, Number(opts.durationSec) || 5));
   const totalFrames = Math.max(1, Math.round(durationSec * fps));
   const ctx = opts.abortCtx || {};
 
@@ -286,10 +286,13 @@ async function renderMp4(fullHtml, opts = {}) {
         tSec
       );
 
+      // Quality 80 is half the bytes of 92 with no visible difference once
+      // the frames go through libx264 — faster disk write + ffmpeg decode.
+      // Viewport already matches W×H so `clip` is redundant; skipping it
+      // saves a per-frame CDP roundtrip.
       await page.screenshot({
         type: "jpeg",
-        quality: 92,
-        clip: { x: 0, y: 0, width, height },
+        quality: 80,
         omitBackground: false,
         path: path.join(tmpDir, `frame_${String(frame).padStart(6, "0")}.jpg`),
       });

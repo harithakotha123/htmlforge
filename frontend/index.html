@@ -49,6 +49,11 @@
   </nav>
 
   <main id="view-new" class="view" role="tabpanel">
+    <div class="banner">
+      <span class="ico ico-video" aria-hidden="true"></span>
+      MP4 videos up to <strong>60 seconds</strong> · JPG anytime · all renders saved to your history
+    </div>
+
     <div class="workspace">
       <section class="card src-card">
         <header class="card-head card-head-row">
@@ -120,7 +125,8 @@
           </label>
           <label class="field mp4-only">
             <span class="label">Duration <em>sec</em></span>
-            <input type="number" id="duration" placeholder="auto" min="1" max="30" />
+            <input type="number" id="duration" placeholder="auto" min="1" max="60" />
+            <small class="hint">Max 60 seconds. Longer renders take longer on free tier.</small>
           </label>
           <label class="field mp4-only">
             <span class="label">Framerate <em>fps</em></span>

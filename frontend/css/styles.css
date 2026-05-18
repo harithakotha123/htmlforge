@@ -158,6 +158,19 @@ code { background: #060810; padding: 1px 6px; border-radius: 5px; font-size: 12p
 .src-block[disabled] { display: none; }
 .src-card > #srcUpload { padding: 20px; }
 
+/* Cap-notice banner above the workspace */
+.banner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 16px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(99, 102, 241, 0.32);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 13px;
+}
+.banner .ico { color: var(--accent-2); }
+.banner strong { color: var(--accent-2); }
+
 /* ── Workspace (two-pane: source + output) ──────────────── */
 .workspace {
   display: grid;
