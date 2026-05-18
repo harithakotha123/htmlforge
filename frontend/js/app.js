@@ -72,6 +72,16 @@ function setSource(src) {
   });
   $("#srcPaste").disabled = src !== "paste";
   $("#srcUpload").disabled = src !== "upload";
+  // Any previously-shown summary is for the OTHER source now; hide it until
+  // the user runs a new generation.
+  hidePreview();
+}
+
+// Hide the last-generated summary card. It reappears the moment a new
+// conversion completes (showSummary unhides it).
+function hidePreview() {
+  const card = $("#previewCard");
+  if (card) card.hidden = true;
 }
 
 function setFormat(fmt) {
@@ -236,6 +246,9 @@ function stopGeneration() {
 async function doConvert() {
   if (state.generating) return;
   setStatus("");
+  // Hide the previous result immediately. showSummary will unhide it once
+  // the new generation finishes; on failure / cancel it stays hidden.
+  hidePreview();
   snapshotEditor();
   if (state.source === "paste" && !state.code.html.trim()) {
     setStatus("Add some HTML in the editor first.", "bad");
@@ -495,6 +508,10 @@ function wireDropzone() {
 function onFileChange() {
   const f = $("#file").files[0];
   $("#dzFileName").textContent = f ? f.name : "Choose an .html file";
+  // The user has picked a different file — the previous summary card is for
+  // the old upload and is now stale. Hide it; a new one will appear after
+  // Generate completes.
+  hidePreview();
 }
 
 // ─── Auth bar ───────────────────────────────────────────────
