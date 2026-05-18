@@ -23,6 +23,11 @@ function createApp() {
 
   const app = express();
   app.disable("x-powered-by");
+  // Trust the single upstream proxy (Render's load balancer / nginx in front
+  // of our Oracle setup). Required so req.ip reads X-Forwarded-For and the
+  // rate limiter keys off real client IPs — and so req.protocol returns
+  // "https" in the sitemap/robots URLs.
+  app.set("trust proxy", 1);
   app.use(express.json({ limit: "5mb" }));
   app.use(cookieParser(SESSION_SECRET));
   app.use(attachUser);
