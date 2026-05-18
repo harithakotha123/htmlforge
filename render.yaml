@@ -31,3 +31,16 @@ services:
         value: "720"
       - key: HTMLFORGE_DEFAULT_FPS
         value: "30"
+
+      # CRITICAL for Render free tier (512 MB RAM): one Chromium at a time.
+      # Excess convert requests queue rather than OOM. Bump on paid plans.
+      - key: RENDER_CONCURRENCY
+        value: "1"
+
+      # Rate limits (override the in-code defaults if you want).
+      - key: RATE_LIMIT_LOGIN_MAX
+        value: "10"
+      - key: RATE_LIMIT_REGISTER_MAX
+        value: "5"
+      - key: RATE_LIMIT_CONVERT_MAX
+        value: "30"

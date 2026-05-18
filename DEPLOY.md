@@ -47,11 +47,32 @@ Put that URL in your LinkedIn post.
 | Limit | Effect on the demo |
 | ----- | ------------------ |
 | **Spins down after 15 min idle** | First visitor after a quiet period waits **~30 s** for cold start. They'll see a brief blank page or the server warming up. Subsequent visitors are fast (< 200 ms). |
-| **512 MB RAM** | Tight for Chromium + FFmpeg. **JPG works fine.** Short MP4s (≤ 5 s @ 480p) usually work. Long/large MP4s may OOM and fail with a `500` — visitor can retry with smaller dims. |
+| **512 MB RAM** | Tight for Chromium + FFmpeg. **`render.yaml` caps concurrent renders at 1** (via `RENDER_CONCURRENCY=1`) so a burst of requests queues instead of OOM-ing. **JPG works fine.** Short MP4s (≤ 5 s @ 480p) usually work. Long/large MP4s may still OOM and fail with a `500` — visitor can retry with smaller dims. |
 | **0.1 CPU** | MP4 rendering takes longer than on your laptop. A 3-sec 480×270 MP4 might take 10–15 s instead of 2–3 s. |
 | **Ephemeral disk** | The SQLite DB and saved conversion files **reset on every redeploy and on instance restarts**. Fine for a demo (visitors will just register fresh). For real use, add a Postgres + persistent disk (~$7/mo). |
 | **Auto-deploy on push** | Every `git push` to `main` triggers a new deploy. Convenient, but expect ~3 min downtime mid-deploy. |
 | **750 hours/mo** | More than enough for one always-on service. |
+
+## What's already configured
+
+Once Render deploys, your URL automatically has:
+- **`/` — public landing page** Google can crawl (the home page is not behind auth)
+- **`/app` — auth-gated dashboard** for signed-in users
+- **`/robots.txt` + `/sitemap.xml`** wired up for Search Console
+- **Rate limiting** on `/api/auth/login` (10/5min), `/api/auth/register` (5/hr), `/api/convert/*` (30/min)
+- **Concurrency cap** of 1 render at a time (queues the rest — no OOM)
+- **HTTPS** on `htmlforge-xxx.onrender.com`
+
+## How many users can the free tier handle?
+
+| Scenario | Verdict |
+| -------- | ------- |
+| 100 registered, light/occasional use | ✅ Fine. Most traffic is just GETs against static pages and the DB. |
+| 100 daily-active, sequential conversions | ✅ Works. Rate limit + queue absorb bursts. |
+| 5–10 concurrent JPG renders | ⚠ Will queue — only one renders at a time. Latency a few seconds per user. |
+| 5–10 concurrent MP4 renders (large) | ❌ May OOM. Consider Render Starter ($7/mo) for 1 GB RAM and `RENDER_CONCURRENCY=2`. |
+
+For a free-tier launch targeting ~100 users with mostly JPG and short MP4: this is fine.
 
 ## After the demo
 
