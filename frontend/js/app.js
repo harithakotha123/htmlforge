@@ -16,6 +16,18 @@ const state = {
 let currentAbort = null;
 let elapsedTimer = null;
 let elapsedStart = 0;
+let waitMessageTimer = null;
+
+// Reassuring status messages shown during a long-running generation. We pick
+// the highest-indexed entry whose `at` we've passed and update the status
+// line when it changes. Times are seconds since Generate was clicked.
+const WAIT_MESSAGES = [
+  { at: 0,   text: "Generating… free-tier renders can take up to 3 minutes. Stop is available any time." },
+  { at: 20,  text: "Still working — Render's free 0.1-CPU tier is slow but the render is in progress." },
+  { at: 60,  text: "Past a minute — complex pages take longer. Hang tight, we're not stuck." },
+  { at: 120, text: "Two minutes in — almost there. Free tier sometimes needs the full window." },
+  { at: 170, text: "Wrapping up — should be just a few more seconds." },
+];
 
 const placeholders = {
   html: "<div class=ball></div>",
@@ -164,15 +176,41 @@ function setGenerating(on) {
       const s = (Date.now() - elapsedStart) / 1000;
       $("#elapsed").textContent = `${s.toFixed(1)} s`;
     }, 100);
+    startWaitMessages();
   } else {
     if (elapsedTimer) clearInterval(elapsedTimer);
     elapsedTimer = null;
     $("#elapsed").textContent = "";
+    stopWaitMessages();
   }
+}
+
+function startWaitMessages() {
+  // Show the first message immediately.
+  let currentIdx = 0;
+  setStatus(WAIT_MESSAGES[0].text, "busy");
+  // Then check every 2 s; bump the message when we pass a threshold.
+  waitMessageTimer = setInterval(() => {
+    const elapsedSec = (Date.now() - elapsedStart) / 1000;
+    let nextIdx = currentIdx;
+    for (let k = WAIT_MESSAGES.length - 1; k >= 0; k--) {
+      if (WAIT_MESSAGES[k].at <= elapsedSec) { nextIdx = k; break; }
+    }
+    if (nextIdx > currentIdx) {
+      currentIdx = nextIdx;
+      setStatus(WAIT_MESSAGES[currentIdx].text, "busy");
+    }
+  }, 2000);
+}
+
+function stopWaitMessages() {
+  if (waitMessageTimer) clearInterval(waitMessageTimer);
+  waitMessageTimer = null;
 }
 
 function stopGeneration() {
   if (currentAbort) {
+    stopWaitMessages();           // stop the staged messages first
     setStatus("Stopping…", "busy");
     currentAbort.abort();
   }
@@ -193,13 +231,7 @@ async function doConvert() {
   }
 
   currentAbort = new AbortController();
-  setGenerating(true);
-  setStatus(
-    state.format === "mp4"
-      ? "Auto-detecting dimensions and duration, then capturing frames deterministically."
-      : "Auto-detecting dimensions, then rendering screenshot…",
-    "busy"
-  );
+  setGenerating(true);  // also starts the staged wait messages
 
   try {
     const data = await postConversion(currentAbort.signal);

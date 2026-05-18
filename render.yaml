@@ -48,6 +48,6 @@ services:
         value: "30"
 
       # Render free's 0.1 CPU can take >30s to lay out even a small page when
-      # the dyno is under load. 120s gives plenty of headroom.
+      # the dyno is under load. 180s (3 min) gives plenty of headroom.
       - key: PUPPETEER_NAV_TIMEOUT_MS
-        value: "120000"
+        value: "180000"
